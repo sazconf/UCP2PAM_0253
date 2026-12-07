@@ -189,6 +189,10 @@ class HewanListViewModel(
         }
     }
 
+    fun showActionMessage(message: String) {
+        _uiState.update { it.copy(actionMessage = message) }
+    }
+
     fun consumeActionMessage() {
         _uiState.update { it.copy(actionMessage = null) }
     }
