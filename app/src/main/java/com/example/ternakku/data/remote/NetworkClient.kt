@@ -12,7 +12,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object NetworkClient {
 
-    fun createGson(): Gson = GsonBuilder().create()
+    fun createGson(): Gson = GsonBuilder().serializeNulls().create()
 
     fun createOkHttpClient(
         sessionStorage: SessionStorage,
