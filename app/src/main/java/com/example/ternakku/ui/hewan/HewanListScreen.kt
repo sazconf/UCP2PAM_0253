@@ -168,6 +168,21 @@ fun HewanListScreen(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                         )
 
+                        HewanFilterBar(
+                            searchQuery = uiState.searchQuery,
+                            selectedStatus = uiState.selectedStatus,
+                            selectedJenis = uiState.selectedJenis,
+                            availableJenisOptions = uiState.availableJenisOptions,
+                            filteredCount = uiState.filteredItems.size,
+                            totalCount = uiState.totalCount,
+                            hasActiveFilters = uiState.hasActiveFilters,
+                            onSearchQueryChange = viewModel::onSearchQueryChange,
+                            onStatusSelected = viewModel::onStatusFilterChange,
+                            onJenisSelected = viewModel::onJenisFilterChange,
+                            onClearFilters = viewModel::clearFilters,
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
+
                         if (uiState.filteredItems.isEmpty()) {
                             EmptyStateView(
                                 title = if (uiState.hasActiveFilters) {
