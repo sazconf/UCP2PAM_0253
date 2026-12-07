@@ -1,0 +1,12 @@
+package com.example.ternakku.data.repository
+
+sealed interface AppResult<out T> {
+    data class Success<T>(val data: T) : AppResult<T>
+
+    data class Error(
+        val message: String,
+        val isUnauthorized: Boolean = false,
+        val isNetworkError: Boolean = false,
+        val fieldErrors: Map<String, String> = emptyMap()
+    ) : AppResult<Nothing>
+}
