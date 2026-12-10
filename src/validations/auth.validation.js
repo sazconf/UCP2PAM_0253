@@ -1,3 +1,5 @@
+// [VALIDATION-RULES] Defines input rules for POST /auth/register (username, email, min 8-char password).
+// KEYWORDS: validation, register, express-validator, username, email, password
 const { body } = require('express-validator');
 
 exports.register = [

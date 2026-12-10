@@ -1,9 +1,13 @@
+// [BACKEND-SERVICE] Business logic for user registration and login (MySQL Transaction + bcrypt + JWT).
+// KEYWORDS: service, auth, register, login, bcrypt, jwt, sequelize, transaction
 const { db } = require('../models');
 const { Op } = require('sequelize');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 class AuthService {
+  // [REGISTER-LOGIC] Checks duplicate email/username inside a DB transaction, hashes password, and saves user.
+  // KEYWORDS: register, transaction, bcrypt, hash, duplicate-check
   static async register(data) {
     const t = await db.sequelize.transaction();
 
@@ -28,6 +32,7 @@ class AuthService {
         }
       }
 
+      // Never store plain-text passwords; hash with salt rounds = 10.
       const hashedPassword = await bcrypt.hash(data.password, 10);
 
       const user = await db.Account.create({
@@ -38,6 +43,7 @@ class AuthService {
 
       await t.commit();
 
+      // Strip password hash before returning user data to the client.
       const userJson = user.toJSON();
       delete userJson.password;
       return userJson;
@@ -48,6 +54,8 @@ class AuthService {
     }
   }
 
+  // [LOGIN-LOGIC] Verifies user email & bcrypt password, then signs a 1-day JWT token.
+  // KEYWORDS: login, jwt, token, bcrypt-compare, authentication
   static async login(email, password) {
     const user = await db.Account.findOne({ where: { email } });
     if (!user) throw new Error('User tidak ditemukan');
@@ -55,7 +63,7 @@ class AuthService {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) throw new Error('Password salah');
 
-    // Buat Token JWT
+    // Sign JWT token containing user id & username, valid for 1 day.
     const token = jwt.sign(
       { id: user.id, username: user.username },
       process.env.JWT_SECRET,

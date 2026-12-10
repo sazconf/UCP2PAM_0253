@@ -1,3 +1,5 @@
+// [DB-REGISTRY] Registers all Sequelize models (Account, Hewan) and connects/syncs tables to MySQL.
+// KEYWORDS: models, sequelize, sync, connectdb, mysql
 const sequelize = require('../config/database');
 const Account = require('./Account.model');
 const Hewan = require('./Hewan.model');
@@ -7,6 +9,8 @@ db.sequelize = sequelize;
 db.Account = Account;
 db.Hewan = Hewan;
 
+// [DB-CONNECT] Verifies DB credentials (authenticate) and creates missing tables (sync).
+// KEYWORDS: authenticate, sync, database-init
 const connectDB = async () => {
   try {
     await sequelize.authenticate();

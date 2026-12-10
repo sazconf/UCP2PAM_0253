@@ -1,5 +1,8 @@
+// [CONTROLLER] Handles HTTP req/res for livestock CRUD and delegates DB operations to HewanService.
+// KEYWORDS: controller, hewan, crud, req-res, http-status
 const HewanService = require('../services/hewan.service');
 
+// GET /api/v1/hewan
 exports.getMany = async (req, res) => {
   try {
     const data = await HewanService.getAll();
@@ -9,6 +12,7 @@ exports.getMany = async (req, res) => {
   }
 };
 
+// GET /api/v1/hewan/:id
 exports.getOne = async (req, res) => {
   try {
     const data = await HewanService.getById(req.params.id);
@@ -18,6 +22,7 @@ exports.getOne = async (req, res) => {
   }
 };
 
+// POST /api/v1/hewan
 exports.create = async (req, res) => {
   try {
     const data = await HewanService.create(req.body);
@@ -27,6 +32,7 @@ exports.create = async (req, res) => {
   }
 };
 
+// PUT /api/v1/hewan/:id
 exports.update = async (req, res) => {
   try {
     const data = await HewanService.update(req.params.id, req.body);
@@ -36,6 +42,7 @@ exports.update = async (req, res) => {
   }
 };
 
+// DELETE /api/v1/hewan/:id
 exports.remove = async (req, res) => {
   try {
     const result = await HewanService.delete(req.params.id);

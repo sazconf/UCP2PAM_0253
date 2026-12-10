@@ -1,3 +1,5 @@
+// [ORM-MODEL] Defines the "Accounts" MySQL table (UUID primary key, unique username & email, hashed password).
+// KEYWORDS: model, sequelize, account, user, uuid, mysql, table
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 

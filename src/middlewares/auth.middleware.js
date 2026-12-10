@@ -1,3 +1,5 @@
+// [JWT-MIDDLEWARE] Guards protected routes by verifying the "Authorization: Bearer <token>" header.
+// KEYWORDS: middleware, jwt, bearer, token, authorization, 401, 403
 const jwt = require('jsonwebtoken');
 
 const authMiddleware = (req, res, next) => {
@@ -10,6 +12,7 @@ const authMiddleware = (req, res, next) => {
   const token = authHeader.split(' ')[1];
 
   try {
+    // Verifies signature & expiry using JWT_SECRET, then attaches user payload to req.user.
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decoded;
     next();

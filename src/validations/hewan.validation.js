@@ -1,3 +1,5 @@
+// [VALIDATION-RULES] Defines express-validator rules for livestock payload fields.
+// KEYWORDS: validation, hewan, express-validator, sanitize
 const { body } = require('express-validator');
 
 exports.createHewan = [

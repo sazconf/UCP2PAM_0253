@@ -1,3 +1,5 @@
+// [ROUTES-V1] Aggregates /auth (public) and /hewan (protected) route groups under /api/v1.
+// KEYWORDS: routes, v1, router, auth, hewan
 const express = require('express');
 const router = express.Router();
 

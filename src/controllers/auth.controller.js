@@ -1,3 +1,5 @@
+// [CONTROLLER] Handles HTTP req/res for auth routes and delegates business logic to AuthService.
+// KEYWORDS: controller, auth, register, login, http-status, 201, 400, 401
 const AuthService = require('../services/auth.service');
 
 exports.register = async (req, res) => {

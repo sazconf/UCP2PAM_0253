@@ -1,6 +1,9 @@
+// [BACKEND-SERVICE] Business logic & Sequelize CRUD queries for the Hewan MySQL table.
+// KEYWORDS: service, hewan, crud, sequelize, transaction, mysql
 const { db } = require('../models');
 
 class HewanService {
+  // [CRUD-CREATE] Inserts a new livestock row inside a DB transaction.
   static async create(payload) {
     const t = await db.sequelize.transaction();
     try {
@@ -14,18 +17,21 @@ class HewanService {
     }
   }
 
+  // [CRUD-READ-ALL] Returns all livestock ordered newest-first.
   static async getAll() {
     return await db.Hewan.findAll({
       order: [['createdAt', 'DESC']]
     });
   }
 
+  // [CRUD-READ-ONE] Finds livestock by primary key (id) or throws not-found error.
   static async getById(id, transaction = null) {
     const hewan = await db.Hewan.findByPk(id, { transaction });
     if (!hewan) throw new Error('Hewan tidak ditemukan');
     return hewan;
   }
 
+  // [CRUD-UPDATE] Finds existing livestock and updates its fields inside a transaction.
   static async update(id, payload) {
     const t = await db.sequelize.transaction();
     try {
@@ -41,6 +47,7 @@ class HewanService {
     }
   }
 
+  // [CRUD-DELETE] Finds existing livestock and removes it inside a transaction.
   static async delete(id) {
     const t = await db.sequelize.transaction();
     try {

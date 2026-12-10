@@ -1,3 +1,5 @@
+// [ORM-MODEL] Defines the "Hewans" MySQL table (id, nama, jenis, tanggal_lahir, harga, status enum).
+// KEYWORDS: model, sequelize, hewan, livestock, enum, mysql, table
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 

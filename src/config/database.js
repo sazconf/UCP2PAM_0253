@@ -1,3 +1,5 @@
+// [DB-CONFIG] Creates the Sequelize ORM instance connected to XAMPP MySQL using .env credentials.
+// KEYWORDS: database, mysql, sequelize, env, config, xampp
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
