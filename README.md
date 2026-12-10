@@ -105,3 +105,12 @@ Default emulator base URL: `http://10.0.2.2:3000/api/v1/`
 ```bash
 ./gradlew testDebugUnitTest
 ```
+
+---
+
+## App Screenshots
+
+| Catalog Screen | Add Livestock Form | Added Confirmation |
+| :---: | :---: | :---: |
+| ![Catalog Screen](docs/screenshots/01-hewan-catalog.png) | ![Tambah Hewan Form](docs/screenshots/02-tambah-hewan-form.png) | ![Hewan Added Success](docs/screenshots/03-hewan-added-success.png) |
+
