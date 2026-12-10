@@ -66,6 +66,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ternakku.domain.model.HewanStatus
+import com.example.ternakku.domain.validation.InputValidators
 import com.example.ternakku.ui.common.ErrorStateView
 import com.example.ternakku.ui.common.Formatters
 import com.example.ternakku.ui.common.LoadingStateView
@@ -350,13 +351,15 @@ fun HewanFormScreen(
         }
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = Formatters.isoDateToEpochMillis(uiState.tanggalLahir),
+            yearRange = InputValidators.MIN_BIRTH_YEAR..currentYear,
             selectableDates = object : SelectableDates {
                 override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-                    return Formatters.epochMillisToIsoDate(utcTimeMillis) <= todayIso
+                    val iso = Formatters.epochMillisToIsoDate(utcTimeMillis)
+                    return iso >= InputValidators.MIN_BIRTH_DATE_ISO && iso <= todayIso
                 }
 
                 override fun isSelectableYear(year: Int): Boolean {
-                    return year <= currentYear
+                    return year in InputValidators.MIN_BIRTH_YEAR..currentYear
                 }
             }
         )

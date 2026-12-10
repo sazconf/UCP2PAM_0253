@@ -141,7 +141,7 @@ fun LoginScreen(
                                 viewModel.onEmailChange(it)
                             },
                             label = { Text("Email") },
-                            placeholder = { Text("contoh@email.com") },
+                            placeholder = { Text("contoh@gmail.com") },
                             leadingIcon = {
                                 Icon(Icons.Default.Email, contentDescription = null)
                             },

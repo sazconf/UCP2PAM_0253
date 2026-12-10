@@ -16,11 +16,15 @@ class InputValidatorsTest {
     }
 
     @Test
-    fun validateEmail_enforcesValidFormat() {
+    fun validateEmail_enforcesValidFormatAndAllowedDomains() {
         assertNotNull(InputValidators.validateEmail(""))
         assertNotNull(InputValidators.validateEmail("not-an-email"))
         assertNotNull(InputValidators.validateEmail("user@domain"))
-        assertNull(InputValidators.validateEmail("peternak@ternakku.id"))
+        assertNotNull(InputValidators.validateEmail("user@randomdomain.xyz"))
+        assertNull(InputValidators.validateEmail("peternak@gmail.com"))
+        assertNull(InputValidators.validateEmail("peternak@YAHOO.COM"))
+        assertNull(InputValidators.validateEmail("peternak@outlook.com"))
+        assertNull(InputValidators.validateEmail("peternak@icloud.com"))
     }
 
     @Test
@@ -51,7 +55,9 @@ class InputValidatorsTest {
         assertNull(InputValidators.validateHewanHarga("18500000"))
 
         assertNull(InputValidators.validateOptionalBirthDate(""))
+        assertNull(InputValidators.validateOptionalBirthDate("1950-01-01"))
         assertNull(InputValidators.validateOptionalBirthDate("2024-02-29"))
+        assertNotNull(InputValidators.validateOptionalBirthDate("1949-12-31"))
         assertNotNull(InputValidators.validateOptionalBirthDate("2024-02-30"))
         assertNotNull(InputValidators.validateOptionalBirthDate("29-02-2024"))
         assertNotNull(InputValidators.validateOptionalBirthDate("2099-01-01"))

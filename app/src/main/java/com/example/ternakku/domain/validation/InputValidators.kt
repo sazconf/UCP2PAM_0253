@@ -1,5 +1,5 @@
 // [DOMAIN-VALIDATION] Pure Kotlin form validation rules (shared across Auth and Hewan ViewModels & unit tests).
-// KEYWORDS: validation, email, password, username, harga, date, form
+// KEYWORDS: validation, email, domain, password, username, harga, date, form
 package com.example.ternakku.domain.validation
 
 import java.text.SimpleDateFormat
@@ -7,6 +7,22 @@ import java.util.Date
 import java.util.Locale
 
 object InputValidators {
+    const val MIN_BIRTH_YEAR = 1950
+    const val MIN_BIRTH_DATE_ISO = "1950-01-01"
+
+    val ALLOWED_EMAIL_DOMAINS = setOf(
+        "gmail.com",
+        "yahoo.com",
+        "yahoo.co.id",
+        "ymail.com",
+        "outlook.com",
+        "hotmail.com",
+        "live.com",
+        "icloud.com",
+        "proton.me",
+        "protonmail.com"
+    )
+
     private val EMAIL_REGEX = Regex(
         "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
     )
@@ -24,11 +40,13 @@ object InputValidators {
 
     fun validateEmail(email: String): String? {
         val trimmed = email.trim()
-        return when {
-            trimmed.isEmpty() -> "Email wajib diisi"
-            !EMAIL_REGEX.matches(trimmed) -> "Format email tidak valid"
-            else -> null
+        if (trimmed.isEmpty()) return "Email wajib diisi"
+        if (!EMAIL_REGEX.matches(trimmed)) return "Format email tidak valid"
+        val domain = trimmed.substringAfter("@").lowercase(Locale.US)
+        if (domain !in ALLOWED_EMAIL_DOMAINS) {
+            return "Gunakan domain email umum (gmail.com, yahoo.com, outlook.com, icloud.com, dll.)"
         }
+        return null
     }
 
     fun validateLoginPassword(password: String): String? {
@@ -91,10 +109,10 @@ object InputValidators {
             }
             sdf.parse(trimmed)
             val todayIso = sdf.format(Date())
-            if (trimmed > todayIso) {
-                "Tanggal lahir tidak boleh di masa depan"
-            } else {
-                null
+            when {
+                trimmed < MIN_BIRTH_DATE_ISO -> "Tanggal lahir tidak boleh sebelum tahun $MIN_BIRTH_YEAR"
+                trimmed > todayIso -> "Tanggal lahir tidak boleh di masa depan"
+                else -> null
             }
         } catch (_: Exception) {
             "Tanggal lahir tidak valid"
