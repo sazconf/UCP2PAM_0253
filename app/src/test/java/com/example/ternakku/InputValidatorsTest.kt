@@ -43,7 +43,12 @@ class InputValidatorsTest {
     fun validateHewanFields_enforceRequiredAndFormatRules() {
         assertNotNull(InputValidators.validateHewanName(""))
         assertNotNull(InputValidators.validateHewanName("A"))
+        assertNotNull(InputValidators.validateHewanName("@#$"))
+        assertNotNull(InputValidators.validateHewanName("Sapi @1"))
+        assertNotNull(InputValidators.validateHewanName("Sapi_Limosin"))
+        assertNotNull(InputValidators.validateHewanName("Sapi!"))
         assertNull(InputValidators.validateHewanName("Sapi Limosin"))
+        assertNull(InputValidators.validateHewanName("Sapi Limosin A1"))
 
         assertNotNull(InputValidators.validateHewanJenis("   "))
         assertNull(InputValidators.validateHewanJenis("Sapi"))

@@ -74,6 +74,8 @@ object InputValidators {
         return when {
             trimmed.isEmpty() -> "Nama hewan wajib diisi"
             trimmed.length < 2 -> "Nama hewan minimal 2 karakter"
+            !trimmed.all { it.isLetterOrDigit() || it == ' ' } ->
+                "Nama hewan tidak boleh mengandung simbol"
             else -> null
         }
     }
