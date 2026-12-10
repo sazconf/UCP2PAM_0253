@@ -18,7 +18,19 @@ const hewanPayloadRules = [
     .customSanitizer((val) => (typeof val === 'string' && val.trim() === '' ? null : val))
     .optional({ values: 'null' })
     .isDate({ format: 'YYYY-MM-DD', strictMode: true })
-    .withMessage('Format tanggal salah (YYYY-MM-DD)'),
+    .withMessage('Format tanggal salah (YYYY-MM-DD)')
+    .custom((val) => {
+      const now = new Date();
+      const todayIso = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0'),
+      ].join('-');
+      if (val > todayIso) {
+        throw new Error('Tanggal lahir tidak boleh di masa depan');
+      }
+      return true;
+    }),
   body('status')
     .optional()
     .isIn(['tersedia', 'terjual'])
