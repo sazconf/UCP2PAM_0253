@@ -36,6 +36,21 @@ app.get('/health', async (req, res) => {
 // [API-ROUTER] Mounts all v1 endpoints (/auth/* and /hewan/*) under /api/v1.
 // KEYWORDS: router, api-v1, endpoints
 app.use('/api/v1', routes);
+
+// [ERROR-HANDLING] Returns clean JSON for unknown routes (404) and malformed JSON / unexpected server errors.
+// KEYWORDS: error-handler, 404, 400, 500, json, middleware
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: 'Endpoint tidak ditemukan' });
+});
+
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    return res.status(400).json({ success: false, message: 'Format JSON tidak valid' });
+  }
+  console.error('Unhandled server error:', err);
+  return res.status(500).json({ success: false, message: 'Terjadi kesalahan pada server' });
+});
+
 connectDB();
 
 const PORT = process.env.PORT;

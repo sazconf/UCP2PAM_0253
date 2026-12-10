@@ -1,4 +1,4 @@
-// [AUTH-ROUTES] Public authentication endpoints: POST /register (with validation) and POST /login.
+// [AUTH-ROUTES] Public authentication endpoints: POST /register and POST /login (both with validation).
 // KEYWORDS: routes, auth, register, login, public, validation
 const express = require('express');
 const router = express.Router();
@@ -7,6 +7,6 @@ const authVal = require('../../validations/auth.validation');
 const validate = require('../../middlewares/validate.middleware');
 
 router.post('/register', authVal.register, validate, authController.register);
-router.post('/login', authController.login);
+router.post('/login', authVal.login, validate, authController.login);
 
 module.exports = router;

@@ -1,5 +1,5 @@
-// [VALIDATION-RULES] Defines input rules for POST /auth/register (username, email, min 8-char password).
-// KEYWORDS: validation, register, express-validator, username, email, password
+// [VALIDATION-RULES] Defines input rules for POST /auth/register and POST /auth/login.
+// KEYWORDS: validation, register, login, express-validator, username, email, password
 const { body } = require('express-validator');
 
 exports.register = [
@@ -15,4 +15,9 @@ exports.register = [
     }),
   body('email').isEmail().withMessage('Format email salah').normalizeEmail(),
   body('password').isLength({ min: 8 }).withMessage('Password minimal 8 karakter'),
+];
+
+exports.login = [
+  body('email').trim().notEmpty().withMessage('Email wajib diisi').isEmail().withMessage('Format email salah'),
+  body('password').notEmpty().withMessage('Password wajib diisi'),
 ];
