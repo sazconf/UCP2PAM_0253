@@ -54,5 +54,6 @@ class InputValidatorsTest {
         assertNull(InputValidators.validateOptionalBirthDate("2024-02-29"))
         assertNotNull(InputValidators.validateOptionalBirthDate("2024-02-30"))
         assertNotNull(InputValidators.validateOptionalBirthDate("29-02-2024"))
+        assertNotNull(InputValidators.validateOptionalBirthDate("2099-01-01"))
     }
 }

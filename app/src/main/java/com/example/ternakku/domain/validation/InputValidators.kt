@@ -3,6 +3,7 @@
 package com.example.ternakku.domain.validation
 
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 object InputValidators {
@@ -89,7 +90,12 @@ object InputValidators {
                 isLenient = false
             }
             sdf.parse(trimmed)
-            null
+            val todayIso = sdf.format(Date())
+            if (trimmed > todayIso) {
+                "Tanggal lahir tidak boleh di masa depan"
+            } else {
+                null
+            }
         } catch (_: Exception) {
             "Tanggal lahir tidak valid"
         }

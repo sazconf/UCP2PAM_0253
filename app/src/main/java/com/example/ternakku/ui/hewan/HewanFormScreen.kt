@@ -41,11 +41,16 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDatePickerState
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -337,8 +342,23 @@ fun HewanFormScreen(
     }
 
     if (showDatePicker) {
+        val todayIso = remember {
+            SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        }
+        val currentYear = remember {
+            Calendar.getInstance().get(Calendar.YEAR)
+        }
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = Formatters.isoDateToEpochMillis(uiState.tanggalLahir)
+            initialSelectedDateMillis = Formatters.isoDateToEpochMillis(uiState.tanggalLahir),
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    return Formatters.epochMillisToIsoDate(utcTimeMillis) <= todayIso
+                }
+
+                override fun isSelectableYear(year: Int): Boolean {
+                    return year <= currentYear
+                }
+            }
         )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
