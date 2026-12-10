@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- [NETWORK-SECURITY] Blocks cleartext HTTP globally, but allows HTTP for local dev hosts (10.0.2.2 = PC from emulator). -->
+<!-- KEYWORDS: network, http, cleartext, emulator, 10.0.2.2, security -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
     <domain-config cleartextTrafficPermitted="true">

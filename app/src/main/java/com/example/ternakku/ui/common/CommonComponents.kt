@@ -1,3 +1,5 @@
+// [UI-COMPONENTS] Reusable Material 3 Compose widgets (Loading, Empty, Error, StatusBadge, ConfirmDialog, Banner).
+// KEYWORDS: compose, ui, reusable, loading, empty, error, dialog, badge
 package com.example.ternakku.ui.common
 
 import androidx.compose.foundation.background

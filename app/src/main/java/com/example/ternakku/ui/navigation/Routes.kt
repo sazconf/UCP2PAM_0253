@@ -1,3 +1,5 @@
+// [NAVIGATION-ROUTES] Central string route constants and argument/result keys for Jetpack Compose Navigation.
+// KEYWORDS: navigation, routes, arguments, savedstatehandle
 package com.example.ternakku.ui.navigation
 
 object Routes {

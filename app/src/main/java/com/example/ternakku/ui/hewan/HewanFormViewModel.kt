@@ -1,3 +1,5 @@
+// [MVVM-VIEWMODEL] Shared ViewModel for Create (hewanId == null) and Edit (hewanId != null) livestock forms.
+// KEYWORDS: mvvm, viewmodel, stateflow, form, create, edit, validation, coroutine
 package com.example.ternakku.ui.hewan
 
 import androidx.lifecycle.ViewModel
@@ -47,6 +49,7 @@ class HewanFormViewModel(
     )
     val uiState: StateFlow<HewanFormUiState> = _uiState.asStateFlow()
 
+    // In Edit mode, prefill the form fields from the backend first.
     init {
         if (hewanId != null) {
             loadExistingHewan(hewanId)

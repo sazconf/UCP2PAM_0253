@@ -1,3 +1,5 @@
+// [MVVM-VIEWMODEL] Holds RegisterScreen state, validates fields locally, and submits new account to backend.
+// KEYWORDS: mvvm, viewmodel, stateflow, register, validation, coroutine, field-errors
 package com.example.ternakku.ui.auth
 
 import androidx.lifecycle.ViewModel

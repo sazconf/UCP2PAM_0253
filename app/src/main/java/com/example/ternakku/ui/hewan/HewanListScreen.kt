@@ -1,3 +1,5 @@
+// [MVVM-VIEW] Main Livestock catalog screen (LazyColumn, pull-to-refresh, filters, delete dialog, logout).
+// KEYWORDS: mvvm, view, compose, hewan, list, lazycolumn, pull-to-refresh, crud
 package com.example.ternakku.ui.hewan
 
 import androidx.compose.foundation.clickable

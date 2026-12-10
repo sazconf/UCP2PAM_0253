@@ -1,3 +1,5 @@
+// [NETWORK-CLIENT] Configures Gson, OkHttpClient (timeouts, AuthInterceptor, logging), and Retrofit baseUrl.
+// KEYWORDS: retrofit, okhttp, gson, network, base-url, interceptor, logging
 package com.example.ternakku.data.remote
 
 import com.example.ternakku.BuildConfig
@@ -14,6 +16,7 @@ object NetworkClient {
 
     fun createGson(): Gson = GsonBuilder().serializeNulls().create()
 
+    // Builds OkHttp with timeouts, automatic JWT header injection, and debug HTTP logging.
     fun createOkHttpClient(
         sessionStorage: SessionStorage,
         isDebug: Boolean = BuildConfig.DEBUG
@@ -35,6 +38,7 @@ object NetworkClient {
         return builder.build()
     }
 
+    // Builds Retrofit using BuildConfig.API_BASE_URL (default http://10.0.2.2:3000/api/v1/).
     fun createRetrofit(
         okHttpClient: OkHttpClient,
         gson: Gson = createGson(),

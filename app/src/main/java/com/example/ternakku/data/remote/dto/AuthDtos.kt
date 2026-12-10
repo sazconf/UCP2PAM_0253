@@ -1,3 +1,5 @@
+// [DTO] Data Transfer Objects matching the exact JSON fields of /auth/login and /auth/register.
+// KEYWORDS: dto, gson, json, serializedname, login, register, todomain
 package com.example.ternakku.data.remote.dto
 
 import com.example.ternakku.domain.model.User

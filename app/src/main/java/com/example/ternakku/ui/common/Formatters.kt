@@ -1,3 +1,5 @@
+// [UI-FORMATTERS] Formats Rupiah currency ("Rp 15.000.000") and converts YYYY-MM-DD dates for display/DatePicker.
+// KEYWORDS: formatter, rupiah, currency, date, iso-date
 package com.example.ternakku.ui.common
 
 import java.text.DecimalFormat

@@ -1,3 +1,5 @@
+// [MVVM-VIEWMODEL] Loads a single livestock item by ID and handles quick status toggle (Tersedia/Terjual) & delete.
+// KEYWORDS: mvvm, viewmodel, stateflow, detail, update, delete, coroutine
 package com.example.ternakku.ui.hewan
 
 import androidx.lifecycle.ViewModel

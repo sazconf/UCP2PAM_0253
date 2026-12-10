@@ -1,3 +1,5 @@
+// [MVVM-VIEW] Jetpack Compose Login screen; observes LoginViewModel.uiState and sends user events back.
+// KEYWORDS: mvvm, view, compose, login, collectasstatewithlifecycle, ui
 package com.example.ternakku.ui.auth
 
 import androidx.compose.foundation.layout.Arrangement
@@ -56,6 +58,7 @@ fun LoginScreen(
     onDismissInfoBanner: () -> Unit,
     onNavigateToRegister: () -> Unit
 ) {
+    // Lifecycle-aware StateFlow collection: UI recomposes automatically whenever uiState changes.
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
 

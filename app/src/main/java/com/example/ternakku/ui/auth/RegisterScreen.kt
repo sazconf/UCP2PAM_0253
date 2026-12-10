@@ -1,3 +1,5 @@
+// [MVVM-VIEW] Jetpack Compose Registration screen; observes RegisterViewModel and navigates back on success.
+// KEYWORDS: mvvm, view, compose, register, launchedeffect, collectasstatewithlifecycle
 package com.example.ternakku.ui.auth
 
 import androidx.compose.foundation.layout.Arrangement
@@ -61,6 +63,7 @@ fun RegisterScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
 
+    // One-time navigation side effect triggered when registration succeeds.
     LaunchedEffect(uiState.isRegistered) {
         if (uiState.isRegistered) {
             viewModel.consumeRegisteredEvent()

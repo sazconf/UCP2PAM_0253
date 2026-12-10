@@ -1,3 +1,5 @@
+// [SECURITY-KEYSTORE] Encrypts/decrypts sensitive session data using AES-256-GCM backed by Android KeyStore.
+// KEYWORDS: security, keystore, aes, gcm, encryption, crypto
 package com.example.ternakku.data.local
 
 import android.security.keystore.KeyGenParameterSpec

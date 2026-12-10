@@ -1,3 +1,5 @@
+// [REPOSITORY] Single source of truth for Livestock (Hewan) CRUD; hides Retrofit & token checks from ViewModels.
+// KEYWORDS: repository, hewan, crud, retrofit, dispatchers-io, todomain
 package com.example.ternakku.data.repository
 
 import com.example.ternakku.data.local.SessionStorage

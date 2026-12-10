@@ -1,3 +1,5 @@
+// [DEPENDENCY-INJECTION] Manual DI container that builds & shares SessionStorage, OkHttp, Retrofit, and Repositories.
+// KEYWORDS: di, dependency-injection, appcontainer, retrofit, okhttp, repository, singleton
 package com.example.ternakku.di
 
 import android.content.Context
@@ -19,6 +21,7 @@ class AppContainer(
 ) {
     private val gson = NetworkClient.createGson()
 
+    // Encrypted local storage for the user's JWT session.
     val sessionStorage: SessionStorage = SecureSessionManager(
         context = context.applicationContext,
         cryptoManager = KeystoreCryptoManager(),
@@ -36,9 +39,11 @@ class AppContainer(
         baseUrl = baseUrl
     )
 
+    // Retrofit API interfaces generated from Kotlin interface definitions.
     private val authApiService: AuthApiService = retrofit.create(AuthApiService::class.java)
     private val hewanApiService: HewanApiService = retrofit.create(HewanApiService::class.java)
 
+    // Repositories exposed to ViewModels via ViewModelProvider.Factory.
     val authRepository: AuthRepository = AuthRepositoryImpl(
         authApiService = authApiService,
         sessionStorage = sessionStorage

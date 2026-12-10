@@ -1,3 +1,5 @@
+// [JWT-HELPER] Decodes the JWT payload (Base64URL) locally to read the "exp" expiration timestamp.
+// KEYWORDS: jwt, expiry, base64, token, security
 package com.example.ternakku.data.local
 
 import com.google.gson.JsonParser

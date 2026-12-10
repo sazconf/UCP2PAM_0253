@@ -1,3 +1,5 @@
+// [MVVM-VIEWMODEL] Holds LoginScreen UI state (survives rotation) and handles input validation + login API call.
+// KEYWORDS: mvvm, viewmodel, stateflow, uistate, login, coroutine, viewmodelscope, factory
 package com.example.ternakku.ui.auth
 
 import androidx.lifecycle.ViewModel
@@ -12,6 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+// Immutable UI snapshot observed by LoginScreen.
 data class LoginUiState(
     val email: String = "",
     val password: String = "",
@@ -26,6 +29,7 @@ class LoginViewModel(
     private val authRepository: AuthRepository
 ) : ViewModel() {
 
+    // Private mutable state vs public read-only StateFlow (Unidirectional Data Flow).
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
@@ -45,6 +49,7 @@ class LoginViewModel(
         _uiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
     }
 
+    // [COROUTINE] Validates fields locally, then runs authRepository.login() off the main thread in viewModelScope.
     fun submitLogin() {
         val current = _uiState.value
         if (current.isLoading) return
@@ -81,6 +86,7 @@ class LoginViewModel(
         }
     }
 
+    // [DI-FACTORY] Allows Compose's viewModel() helper to instantiate LoginViewModel with authRepository.
     companion object {
         fun provideFactory(authRepository: AuthRepository): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {

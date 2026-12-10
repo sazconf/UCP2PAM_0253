@@ -1,3 +1,5 @@
+// [ACTIVITY-ENTRY] Single-activity host for Jetpack Compose; enables edge-to-edge UI and launches TernakKuNavHost.
+// KEYWORDS: mainactivity, activity, compose, setcontent, edge-to-edge, navhost
 package com.example.ternakku
 
 import android.os.Bundle
@@ -11,6 +13,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Grab shared dependencies from TernakKuApplication instead of recreating them per screen.
         val appContainer = (application as TernakKuApplication).container
         setContent {
             TernakKUTheme {

@@ -1,3 +1,5 @@
+// [DOMAIN-MODEL] Clean Kotlin models for authenticated User and JWT AuthSession (independent of JSON/Retrofit).
+// KEYWORDS: domain, model, user, authsession, jwt, expiry
 package com.example.ternakku.domain.model
 
 data class User(

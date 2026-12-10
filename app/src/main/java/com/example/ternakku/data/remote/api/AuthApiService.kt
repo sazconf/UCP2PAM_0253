@@ -1,3 +1,5 @@
+// [RETROFIT-API] Defines HTTP endpoints for user registration and login (relative to API_BASE_URL).
+// KEYWORDS: retrofit, api, endpoint, post, auth, register, login
 package com.example.ternakku.data.remote.api
 
 import com.example.ternakku.data.remote.dto.LoginRequest

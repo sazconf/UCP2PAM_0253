@@ -1,3 +1,5 @@
+// [RETROFIT-API] Defines protected CRUD HTTP endpoints for Livestock (GET, POST, PUT, DELETE).
+// KEYWORDS: retrofit, api, endpoint, crud, hewan, get, post, put, delete
 package com.example.ternakku.data.remote.api
 
 import com.example.ternakku.data.remote.dto.DeleteHewanResponse

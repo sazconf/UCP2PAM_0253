@@ -1,3 +1,5 @@
+// [LOCAL-SESSION] Persists encrypted JWT session in SharedPreferences and exposes StateFlow for Auth Gate.
+// KEYWORDS: session, sharedpreferences, encrypted, stateflow, token, persistence
 package com.example.ternakku.data.local
 
 import android.content.Context

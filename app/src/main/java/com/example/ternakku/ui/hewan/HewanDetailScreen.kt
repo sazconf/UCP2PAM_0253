@@ -1,3 +1,5 @@
+// [MVVM-VIEW] Livestock detail screen; displays full info, quick status toggle, edit button, and delete confirmation.
+// KEYWORDS: mvvm, view, compose, detail, hewan, delete, update
 package com.example.ternakku.ui.hewan
 
 import androidx.compose.foundation.layout.Arrangement

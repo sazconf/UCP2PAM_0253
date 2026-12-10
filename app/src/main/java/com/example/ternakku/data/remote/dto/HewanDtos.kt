@@ -1,3 +1,5 @@
+// [DTO] Data Transfer Objects matching the JSON fields of /hewan endpoints and mapping to Domain models.
+// KEYWORDS: dto, gson, json, serializedname, hewan, todomain
 package com.example.ternakku.data.remote.dto
 
 import com.example.ternakku.domain.model.Hewan

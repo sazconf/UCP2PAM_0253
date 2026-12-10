@@ -1,3 +1,5 @@
+// [REPOSITORY] Single source of truth for Login, Register, Logout, and active JWT session state.
+// KEYWORDS: repository, auth, login, register, logout, coroutine, dispatchers-io, jwt
 package com.example.ternakku.data.repository
 
 import com.example.ternakku.data.local.JwtExpiryParser
@@ -30,6 +32,7 @@ class AuthRepositoryImpl(
     override val sessionFlow: StateFlow<AuthSession?> = sessionStorage.sessionFlow
     override val sessionExpiredMessageFlow: StateFlow<String?> = sessionStorage.sessionExpiredMessageFlow
 
+    // [API-LOGIN] Runs on Dispatchers.IO, calls POST /auth/login, extracts JWT expiry, and saves encrypted session.
     override suspend fun login(email: String, password: String): AppResult<AuthSession> =
         withContext(Dispatchers.IO) {
             try {

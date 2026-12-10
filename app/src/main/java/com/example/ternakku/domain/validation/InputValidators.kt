@@ -1,3 +1,5 @@
+// [DOMAIN-VALIDATION] Pure Kotlin form validation rules (shared across Auth and Hewan ViewModels & unit tests).
+// KEYWORDS: validation, email, password, username, harga, date, form
 package com.example.ternakku.domain.validation
 
 import java.text.SimpleDateFormat

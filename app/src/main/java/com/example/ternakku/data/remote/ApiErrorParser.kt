@@ -1,3 +1,5 @@
+// [ERROR-PARSER] Converts backend JSON error responses and network exceptions into friendly Indonesian messages.
+// KEYWORDS: error-handling, parser, http-status, timeout, network-error, validation-errors
 package com.example.ternakku.data.remote
 
 import com.example.ternakku.data.repository.AppResult

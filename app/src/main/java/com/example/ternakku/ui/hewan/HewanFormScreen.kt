@@ -1,3 +1,5 @@
+// [MVVM-VIEW] Create/Edit livestock form screen with DatePicker, jenis suggestion chips, and inline error display.
+// KEYWORDS: mvvm, view, compose, form, create, edit, datepicker, hewan
 package com.example.ternakku.ui.hewan
 
 import androidx.compose.foundation.layout.Arrangement

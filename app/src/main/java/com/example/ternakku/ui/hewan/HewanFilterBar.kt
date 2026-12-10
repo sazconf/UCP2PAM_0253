@@ -1,3 +1,5 @@
+// [UI-COMPONENT] Search bar + Status & Jenis FilterChips used at the top of HewanListScreen.
+// KEYWORDS: compose, ui, filter, search, chip, hewan
 package com.example.ternakku.ui.hewan
 
 import androidx.compose.foundation.layout.Arrangement

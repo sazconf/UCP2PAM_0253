@@ -1,3 +1,5 @@
+// [MVVM-VIEWMODEL] Manages Livestock catalog list, real-time search/status/jenis filtering, delete, and logout.
+// KEYWORDS: mvvm, viewmodel, stateflow, hewan, list, filter, search, delete, logout, coroutine
 package com.example.ternakku.ui.hewan
 
 import androidx.lifecycle.ViewModel
@@ -20,6 +22,7 @@ enum class StatusFilter(val label: String) {
     TERJUAL("Terjual")
 }
 
+// Holds raw list from API plus derived counts and client-side filteredItems.
 data class HewanListUiState(
     val username: String = "",
     val allItems: List<Hewan> = emptyList(),
@@ -50,6 +53,7 @@ data class HewanListUiState(
             selectedStatus != StatusFilter.ALL ||
             !selectedJenis.isNullOrBlank()
 
+    // Computes filtered list in memory whenever search query, status chip, or jenis chip changes.
     val filteredItems: List<Hewan>
         get() {
             val query = searchQuery.trim().lowercase()

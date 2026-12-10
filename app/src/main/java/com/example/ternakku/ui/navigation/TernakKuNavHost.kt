@@ -1,3 +1,5 @@
+// [NAVIGATION-GRAPH] Controls screen navigation, Auth Gate (auto-redirect on login/logout/session expiry), and ViewModel creation.
+// KEYWORDS: navigation, navhost, auth-gate, session, viewmodel-factory, savedstatehandle
 package com.example.ternakku.ui.navigation
 
 import androidx.compose.runtime.Composable
@@ -33,6 +35,7 @@ fun TernakKuNavHost(container: AppContainer) {
     val sessionExpiredMessage by container.authRepository.sessionExpiredMessageFlow.collectAsStateWithLifecycle()
     var loginInfoBanner by rememberSaveable { mutableStateOf<String?>(null) }
 
+    // Choose initial screen based on whether a valid saved JWT token already exists.
     val startDestination = remember {
         if (container.sessionStorage.getValidToken() != null) {
             Routes.HEWAN_LIST
@@ -41,6 +44,7 @@ fun TernakKuNavHost(container: AppContainer) {
         }
     }
 
+    // Show banner on LoginScreen whenever session expires (e.g. 401/403 from backend).
     LaunchedEffect(sessionExpiredMessage) {
         if (!sessionExpiredMessage.isNullOrBlank()) {
             loginInfoBanner = sessionExpiredMessage
@@ -48,6 +52,7 @@ fun TernakKuNavHost(container: AppContainer) {
         }
     }
 
+    // [AUTH-GATE] Automatically navigates to LOGIN when session becomes null, or to HEWAN_LIST after login.
     LaunchedEffect(session) {
         val currentRoute = navController.currentBackStackEntry?.destination?.route
         if (session == null) {

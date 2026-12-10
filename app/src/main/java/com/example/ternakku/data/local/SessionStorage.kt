@@ -1,3 +1,5 @@
+// [LOCAL-STORAGE-INTERFACE] Contract for storing, reading, and expiring the user's JWT session reactively.
+// KEYWORDS: session, storage, token, stateflow, jwt, logout
 package com.example.ternakku.data.local
 
 import com.example.ternakku.domain.model.AuthSession

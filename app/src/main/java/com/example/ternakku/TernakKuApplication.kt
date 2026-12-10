@@ -1,3 +1,5 @@
+// [APP-ENTRY] Custom Application class; creates the single AppContainer when the app process starts.
+// KEYWORDS: application, di, appcontainer, singleton
 package com.example.ternakku
 
 import android.app.Application
